@@ -1,0 +1,74 @@
+{
+  "schema_version": "mg_sn_v1",
+  "created_utc": "2026-10-17T17:45:37.698484+00:00",
+  "data_path": "E:\\arshit's project\\mg_sn_ai_v1\\data\\Mg10Sn_synthetic_dataset.csv",
+  "n_rows": 240,
+  "provenance": {
+    "synthetic": 240
+  },
+  "WARNING": "Dataset is synthetic; metrics reflect fidelity to the data generator, not experimentally validated accuracy.",
+  "features": [
+    "electrolyte",
+    "conc_M",
+    "immersion_h"
+  ],
+  "feature_units": {
+    "electrolyte": "category",
+    "conc_M": "mol/L",
+    "immersion_h": "h"
+  },
+  "feature_ranges": {
+    "conc_M": [
+      0.0,
+      1.0
+    ],
+    "immersion_h": [
+      6.0,
+      96.0
+    ]
+  },
+  "selection_metric": "rmse",
+  "selection_on": "grouped CV (GroupKFold by condition), original units",
+  "targets": {
+    "Icorr_uA_cm2": {
+      "unit": "uA/cm^2",
+      "transform": "log10",
+      "best_model": "Poly2+Ridge",
+      "selection_score": 14.08371,
+      "sigma_work": 0.087224
+    },
+    "corrosion_rate_mm_yr": {
+      "unit": "mm/yr",
+      "transform": "log10",
+      "best_model": "ExtraTrees",
+      "selection_score": 0.49074,
+      "sigma_work": 0.098683
+    },
+    "degradation_pct": {
+      "unit": "%",
+      "transform": "log10",
+      "best_model": "Poly2+Ridge",
+      "selection_score": 0.34551,
+      "sigma_work": 0.253996
+    },
+    "Ecorr_V": {
+      "unit": "V",
+      "transform": "identity",
+      "best_model": "ExtraTrees",
+      "selection_score": 0.01283,
+      "sigma_work": 0.012811
+    },
+    "E_chrono_10uA_V": {
+      "unit": "V",
+      "transform": "identity",
+      "best_model": "ExtraTrees",
+      "selection_score": 0.01334,
+      "sigma_work": 0.013311
+    }
+  },
+  "limitations": [
+    "Single alloy (Mg-10Sn): unseen Sn-composition generalisation untestable.",
+    "Only 3 concentrations per electrolyte: weak concentration extrapolation.",
+    "All data synthetic: no experimental validation."
+  ]
+}
